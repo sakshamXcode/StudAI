@@ -1,3 +1,5 @@
+<img src=".github/banner.webp" alt="StudAI: four AI helpers for students" width="100%">
+
 # StudAI
 
 [![React](https://img.shields.io/badge/React-v18.2-blue?logo=react)](https://reactjs.org/)
