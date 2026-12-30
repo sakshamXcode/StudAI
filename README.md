@@ -21,6 +21,24 @@ The StudAI Assistant is a full-stack web application designed to provide users w
 *   **Speech-to-Text Input:** Microphone support in all text areas for hands-free prompt writing, powered by the browser's Web Speech API.
 *   **Persistent User Context:** All conversation histories are automatically saved to the user's account in the database, allowing them to continue their work across sessions.
 
+## How it works
+
+Four helpers, one way through the server.
+
+<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How StudAI works: Speak or type, then Pick a helper, then Takes its prompt, then Gemini, then Your answer, then Kept for you, then Sign in"></picture></a>
+
+<details><summary>The same steps in words, with the files that do them</summary>
+
+1. **Speak or type.** Or upload a PDF or DOCX. <sub>you</sub> [`useSpeechRecognition.jsx`](frontend/src/hooks/useSpeechRecognition.jsx)
+2. **Pick a helper.** Interview, resume, to-do or journal. <sub>screen</sub> [`App.jsx`](frontend/src/App.jsx)
+3. **Takes its prompt.** FastAPI, one prompt file per helper. <sub>server</sub> [`api.py`](backend/app/api.py)
+4. **Gemini.** Chat arrives live, the rest as JSON. <sub>AI</sub> [`services.py`](backend/app/services.py)
+5. **Your answer.** A score, a list or a kind word. <sub>screen</sub> [`FormattedMessage.jsx`](frontend/src/components/FormattedMessage.jsx)
+6. **Kept for you.** SQLite through SQLAlchemy. <sub>data</sub> [`models.py`](backend/app/models.py)
+7. **Sign in.** JWT, passwords hashed with bcrypt. <sub>server</sub> [`auth.py`](backend/app/auth.py) → step 2
+
+</details>
+
 ## 🛠️ Technology Stack
 
 | Area              | Technology                                                                                                    |
@@ -29,7 +47,7 @@ The StudAI Assistant is a full-stack web application designed to provide users w
 | **Backend**       | Python 3.12, FastAPI, Uvicorn                                                                                 |
 | **Database**      | SQLite (for development) with SQLAlchemy as the ORM                                                           |
 | **Authentication**| `passlib[bcrypt]` for password hashing, `python-jose` for JWT management                                        |
-| **AI Engine**     | Google Gemini (`gemini-1.0-pro`) via the `google-generativeai` SDK                                                |
+| **AI Engine**     | Google Gemini (`gemini-2.5-flash`) via the `google-generativeai` SDK                                                |
 | **File Handling** | `python-docx` for `.docx` files, `PyPDF2` for `.pdf` files                                                      |
 | **Environment**   | Python Virtual Environment (`venv`), Node.js                                                                  |
 
