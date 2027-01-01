@@ -21,11 +21,19 @@ The StudAI Assistant is a full-stack web application designed to provide users w
 *   **Speech-to-Text Input:** Microphone support in all text areas for hands-free prompt writing, powered by the browser's Web Speech API.
 *   **Persistent User Context:** All conversation histories are automatically saved to the user's account in the database, allowing them to continue their work across sessions.
 
+## See it at work
+
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset=".github/film-phone-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset=".github/film-still.webp"><source media="(max-width: 600px)" srcset=".github/film-phone.webp"><img src=".github/film.webp" width="100%" alt="StudAI. What: Four helpers in one web app: interview coach, resume check, to-do maker and a journal. Each has its own prompt, Gemini answers. Why: Before an interview you need somebody to practise with, and at midnight nobody is awake. How: 1. Pick one of four helpers. Interview coach, resume check, to-do maker or a quiet place to write. 2. Answer like in a real interview. Type it or say it out loud. The browser turns your voice into text. 3. Hear what to do better. FastAPI adds the right prompt, Gemini answers word by word. It stays saved. 4. Turn a worry into a list. Write what is on your mind. You get steps you can tick off."></picture>
+
+## Who it is for
+
+<picture><source media="(max-width: 600px)" srcset=".github/use-phone.svg"><img src=".github/use.svg" width="100%" alt="Who it is for. Somebody with an interview on Friday who wants to practise answers out loud. A student whose head is full and who needs a list instead of a worry. Somebody who sends a resume and wants to hear first what is missing."></picture>
+
 ## How it works
 
 Four helpers, one way through the server.
 
-<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How StudAI works: Speak or type, then Pick a helper, then Takes its prompt, then Gemini, then Your answer, then Kept for you, then Sign in"></picture></a>
+<picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How StudAI works: Speak or type, then Pick a helper, then Takes its prompt, then Gemini, then Your answer, then Kept for you, then Sign in. One example, “Interview on Friday”: 1. You sign in. Your chats belong only to you. 2. You write: “Interview on Friday. I have no idea where to start.” 3. You picked the to-do helper. 4. The server takes the to-do prompt, not the interview one. 5. Gemini gets that prompt and your sentence. 6. Two tasks with small steps, each with a box to tick. 7. The list is saved for tomorrow."></picture>
 
 <details><summary>The same steps in words, with the files that do them</summary>
 
